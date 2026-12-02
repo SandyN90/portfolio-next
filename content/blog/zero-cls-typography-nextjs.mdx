@@ -1,0 +1,42 @@
+---
+title: 'Achieving 0.00 CLS Typography & Fast LCP in Next.js 15'
+summary: 'Practical patterns for self-hosted variable fonts, Server Component data loading, and non-blocking animations in App Router.'
+publishedAt: '2026-11-12'
+techStack:
+  - Next.js 15
+  - Tailwind CSS
+  - TypeScript
+tags:
+  - nextjs
+  - performance
+  - frontend
+metrics:
+  - '0.00 CLS'
+featured: false
+---
+
+## Eliminating Font Layout Shifts
+
+Next.js font optimization generates fallback font metrics automatically when configured with CSS variables via `next/font/google`.
+
+```tsx
+import { Inter, JetBrains_Mono } from 'next/font/google';
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains-mono',
+});
+```
+
+### Keeping Hero Content Above the Fold
+
+Render the primary headline and value proposition on the server or without opaque delays on initial paint so Largest Contentful Paint stays well under `1.2s`.
+
+## Isolating Client Interactivity
+
+Keep heavy interactive widgets (`CommandPalette`, `ParticlesContainer`, `CodeTabs`) in focused `'use client'` leaf components while parent routes remain Server Components.

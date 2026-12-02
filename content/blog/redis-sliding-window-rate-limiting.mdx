@@ -1,0 +1,50 @@
+---
+title: 'Atomic Sliding-Window Rate Limiting with Redis & Edge Workers'
+summary: 'Designing sub-5ms distributed rate limiters using Redis sorted sets, server timestamps, and regional POP burst budgets.'
+publishedAt: '2026-11-24'
+techStack:
+  - Redis
+  - TypeScript
+  - Cloudflare Workers
+tags:
+  - distributed-systems
+  - redis
+  - performance
+metrics:
+  - '<5ms edge overhead'
+featured: true
+---
+
+## Why Fixed Windows Fail Under Burst Traffic
+
+Fixed-window counters reset abruptly at minute boundaries, allowing clients to send up to `2x` the configured quota across a boundary second.
+
+## Atomic Redis Lua Implementation
+
+Executing cleanup, count, and insertion inside a single Lua script eliminates race conditions between concurrent workers.
+
+```lua
+local key = KEYS[1]
+local now = tonumber(ARGV[1])
+local window = tonumber(ARGV[2])
+local limit = tonumber(ARGV[3])
+
+redis.call('ZREMRANGEBYSCORE', key, 0, now - window)
+local current = redis.call('ZCARD', key)
+
+if current >= limit then
+  return 0
+end
+
+redis.call('ZADD', key, now, ARGV[4])
+redis.call('PEXPIRE', key, window)
+return 1
+```
+
+### Handling Clock Skew
+
+Always read `redis.call('TIME')` inside the Lua script rather than passing client wall-clock timestamps from distributed edge POPs.
+
+## Bounding Hot-Key Contention
+
+Partition high-traffic tenant keys across `N` virtual shards and aggregate quotas only when nearing threshold limits.
