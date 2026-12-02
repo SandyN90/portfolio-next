@@ -55,7 +55,7 @@ const TechStack = () => {
                           <div className="truncate text-sm font-medium text-white">
                             {item.name}
                           </div>
-                          <div className="truncate font-mono text-xs text-white/55">
+                          <div className="truncate font-mono text-xs text-white/70">
                             {item.detail}
                           </div>
                         </div>

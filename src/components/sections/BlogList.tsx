@@ -126,7 +126,7 @@ const BlogList = ({ posts }: BlogListProps) => {
               className="group flex h-full flex-col justify-between border-white/10 bg-primary/70 text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50"
             >
               <CardHeader className="pb-3">
-                <div className="flex items-center justify-between gap-2 font-mono text-xs text-white/50">
+                <div className="flex items-center justify-between gap-2 font-mono text-xs text-white/70">
                   <span>{post.frontmatter.publishedAt}</span>
                   <span>{post.readingTimeText}</span>
                 </div>

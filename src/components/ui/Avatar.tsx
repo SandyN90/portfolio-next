@@ -7,7 +7,8 @@ const Avatar = () => {
         src="/avatar.png"
         width={737}
         height={678}
-        alt=""
+        sizes="737px"
+        alt="Developer portrait illustration"
         className="translate-z-0 w-full h-full"
       />
     </div>

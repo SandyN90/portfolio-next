@@ -1,19 +1,27 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion } from 'framer-motion';
-import Transition from './Transition';
+
+const TransitionRunner = dynamic(() => import('./TransitionRunner'), {
+  ssr: false,
+});
 
 const RouteTransition = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
+  const initialPathRef = useRef(pathname);
+  const [enableMotion, setEnableMotion] = useState(false);
+
+  useEffect(() => {
+    if (pathname !== initialPathRef.current) {
+      setEnableMotion(true);
+    }
+  }, [pathname]);
+
   return (
     <>
-      <AnimatePresence mode="wait">
-        <motion.div key={pathname} className="">
-          <Transition />
-        </motion.div>
-      </AnimatePresence>
+      {enableMotion ? <TransitionRunner routeKey={pathname} /> : null}
       {children}
     </>
   );

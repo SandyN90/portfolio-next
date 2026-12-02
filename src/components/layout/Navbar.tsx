@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { HiBars3, HiCommandLine, HiXMark } from 'react-icons/hi2';
@@ -20,8 +20,22 @@ const Navbar = () => {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [mobileOpen]);
+
   return (
-    <div className="sticky top-0 z-40 w-full border-b border-white/10 bg-primary/40 backdrop-blur-md">
+    <nav
+      aria-label="Primary navigation"
+      className="sticky top-0 z-40 w-full border-b border-white/10 bg-primary/40 backdrop-blur-md"
+    >
       <div className="container mx-auto flex h-16 items-center justify-between">
         <Link
           href="/"
@@ -110,7 +124,7 @@ const Navbar = () => {
           </div>
         </div>
       ) : null}
-    </div>
+    </nav>
   );
 };
 

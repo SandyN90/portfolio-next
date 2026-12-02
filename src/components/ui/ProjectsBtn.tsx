@@ -7,7 +7,8 @@ const ProjectsBtn = () => {
     <div className="mx-auto xl:mx-0">
       <Link
         href="/work"
-        className="relative w-[185px] h-[185px] flex justify-center items-center bg-circleStar bg-cover bg-center bg-no-repeat group"
+        aria-label="Explore portfolio projects"
+        className="relative w-[185px] h-[185px] flex justify-center items-center bg-circleStar bg-cover bg-center bg-no-repeat group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-full"
       >
         <Image
           src="/rounded-text.png"
@@ -16,7 +17,10 @@ const ProjectsBtn = () => {
           alt=""
           className="animate-spin-slow w-full h-full max-w-[141px] max-h-[148px]"
         />
-        <HiArrowRight className="absolute text-4xl group-hover:translate-x-2 transition-all duration-300" />
+        <HiArrowRight
+          aria-hidden="true"
+          className="absolute text-4xl group-hover:translate-x-2 transition-all duration-300"
+        />
       </Link>
     </div>
   );

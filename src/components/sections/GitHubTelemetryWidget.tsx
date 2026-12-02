@@ -64,7 +64,7 @@ const GitHubTelemetryWidget = ({
             </button>
           </div>
         </div>
-        <CardDescription className="font-mono text-xs text-white/55">
+        <CardDescription className="font-mono text-xs text-white/70">
           {data.contributionsLastYear > 0
             ? `${data.contributionsLastYear} recent contributions · source: ${data.source}`
             : `Cached snapshot · source: ${data.source}`}

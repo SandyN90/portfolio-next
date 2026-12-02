@@ -24,14 +24,14 @@ export const ProjectCard = ({
     >
       <CardHeader className="pb-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 font-mono text-xs text-white/50">
+          <div className="flex items-center gap-2 font-mono text-xs text-white/70">
             {frontmatter.role ? <span>{frontmatter.role}</span> : null}
             {frontmatter.role && frontmatter.timeline ? (
               <span aria-hidden="true">·</span>
             ) : null}
             {frontmatter.timeline ? <span>{frontmatter.timeline}</span> : null}
           </div>
-          <span className="font-mono text-xs text-white/40">
+          <span className="font-mono text-xs text-white/70">
             {readingTimeText}
           </span>
         </div>
@@ -91,9 +91,9 @@ export const ProjectCard = ({
               href={frontmatter.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-white/60 transition-colors hover:text-white"
+              className="inline-flex items-center gap-1 text-white/75 transition-colors hover:text-white"
             >
-              <HiCodeBracket className="h-3.5 w-3.5" />
+              <HiCodeBracket className="h-3.5 w-3.5" aria-hidden="true" />
               <span>GitHub</span>
             </a>
           ) : null}
@@ -102,10 +102,10 @@ export const ProjectCard = ({
               href={frontmatter.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-white/60 transition-colors hover:text-white"
+              className="inline-flex items-center gap-1 text-white/75 transition-colors hover:text-white"
             >
               <span>Live</span>
-              <HiArrowUpRight className="h-3.5 w-3.5" />
+              <HiArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           ) : null}
         </div>

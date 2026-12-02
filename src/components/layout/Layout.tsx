@@ -23,7 +23,9 @@ const Layout = ({ children }: { children: ReactNode }) => {
       <Nav />
       <Header />
       <CommandPalette />
-      <RouteTransition>{children}</RouteTransition>
+      <main id="main-content" className="h-full">
+        <RouteTransition>{children}</RouteTransition>
+      </main>
       <Footer />
     </div>
   );

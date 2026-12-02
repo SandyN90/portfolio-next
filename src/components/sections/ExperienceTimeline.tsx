@@ -90,7 +90,7 @@ const ExperienceTimeline = () => {
                     className="flex w-full items-start justify-between gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md"
                   >
                     <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-white/55">
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-white/75">
                         <span className="inline-flex items-center gap-1 text-accent">
                           {entry.type === 'work' ? (
                             <HiBriefcase className="h-3.5 w-3.5" />

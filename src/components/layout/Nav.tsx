@@ -38,19 +38,28 @@ export const navData: NavItem[] = [
 const Nav = () => {
   const pathname = usePathname();
   return (
-    <nav className="flex flex-col items-center xl:justify-center gap-y-4 fixed h-max bottom-0 mt-auto xl:right-[2%] z-50 top-0 w-full xl:w-16 xl:max-w-md xl:h-screen">
+    <nav
+      aria-label="Quick section dock"
+      className="flex flex-col items-center xl:justify-center gap-y-4 fixed h-max bottom-0 mt-auto xl:right-[2%] z-50 top-0 w-full xl:w-16 xl:max-w-md xl:h-screen pointer-events-none"
+    >
       <div
-        className="flex w-full xl:flex-col items-center justify-between xl:justify-center gap-y-10 px-4 md:px-40 xl:px-0 h-[80px] xl:h-max py-8 bg-white/10
+        className="pointer-events-auto flex w-full xl:flex-col items-center justify-between xl:justify-center gap-y-10 px-4 md:px-40 xl:px-0 h-[80px] xl:h-max py-8 bg-white/10
     backdrop-blur-sm text-3xl xl:text-xl xl:rounded-full"
       >
         {navData.map((link, index) => {
+          const isActive = link.path === pathname;
           return (
             <Link
               key={index}
               href={link.path}
-              className={`${link.path === pathname ? 'text-accent' : ''} relative flex items-center group hover:text-accent transition-all duration-300`}
+              aria-label={link.name}
+              aria-current={isActive ? 'page' : undefined}
+              className={`${isActive ? 'text-accent' : ''} relative flex items-center group hover:text-accent transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md`}
             >
-              <div className="absolute pr-14 right-0 hidden xl:group-hover:flex rounded-[3px]">
+              <div
+                aria-hidden="true"
+                className="absolute pr-14 right-0 hidden xl:group-hover:flex rounded-[3px]"
+              >
                 <div className="bg-white relative flex text-primary items-center p-[6px]">
                   <div className="text-[12px] leading-none font-semibold capitalize">
                     {link.name}
@@ -59,7 +68,7 @@ const Nav = () => {
                   <div className="border-solid border-l-white border-l-8 border-y-transparent border-y-[6px] border-r-0 absolute -right-2" />
                 </div>
               </div>
-              <div>
+              <div aria-hidden="true">
                 {/* icon */}
                 {link.icon}
               </div>
