@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { Sora } from 'next/font/google';
 import Nav from './Nav';
 import Header from './Header';
+import Footer from './Footer';
+import CommandPalette from './CommandPalette';
 import TopLeftImg from '../ui/TopLeftImg';
 import RouteTransition from './RouteTransition';
 
@@ -20,7 +22,9 @@ const Layout = ({ children }: { children: ReactNode }) => {
       <TopLeftImg />
       <Nav />
       <Header />
+      <CommandPalette />
       <RouteTransition>{children}</RouteTransition>
+      <Footer />
     </div>
   );
 };
