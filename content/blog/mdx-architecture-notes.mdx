@@ -1,0 +1,37 @@
+---
+title: 'Building a Strict Type-Safe MDX Pipeline in Next.js 15'
+summary: 'How Zod frontmatter validation, Shiki syntax highlighting, reading-time estimation, and deterministic heading slugs power our portfolio content layer.'
+publishedAt: '2026-12-02'
+techStack:
+  - Next.js 15
+  - TypeScript
+  - MDX
+  - Shiki
+  - Zod
+tags:
+  - architecture
+  - nextjs
+  - mdx
+metrics:
+  - 'Zero runtime schema drift'
+featured: true
+---
+
+## Why Strict Frontmatter Matters
+
+Validating every `.mdx` file with Zod ensures missing metadata fails loudly at build time instead of silently rendering broken cards in production.
+
+## Syntax Highlighting with Shiki
+
+```ts
+import { z } from 'zod';
+
+export const schema = z.object({
+  title: z.string().min(1),
+  featured: z.boolean().default(false),
+});
+```
+
+### Automated Table of Contents
+
+Extracting headings outside fenced code blocks keeps anchor links synchronized with `rehype-slug`.

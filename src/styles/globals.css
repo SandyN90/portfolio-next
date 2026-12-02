@@ -71,3 +71,24 @@
     @apply w-full h-[180px] p-6 capitalize rounded-lg resize-none;
   }
 }
+
+[data-rehype-pretty-code-figure] pre {
+  background-color: rgb(var(--ds-surface)) !important;
+}
+
+[data-rehype-pretty-code-figure] code {
+  display: grid;
+}
+
+[data-rehype-pretty-code-figure] [data-line] {
+  border-left: 2px solid transparent;
+  padding-inline: 0.25rem;
+}
+
+[data-rehype-pretty-code-figure] code[data-theme*=' '] span {
+  color: var(--shiki-light);
+}
+
+.dark [data-rehype-pretty-code-figure] code[data-theme*=' '] span {
+  color: var(--shiki-dark);
+}

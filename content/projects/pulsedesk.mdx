@@ -1,0 +1,47 @@
+---
+title: 'PulseDesk: Multi-Tenant Incident Command Architecture'
+summary: 'Real-time multi-tenant incident management platform built with deterministic state transitions, sub-100ms WebSocket fanout, and PostgreSQL + Redis event pipelines.'
+publishedAt: '2026-12-01'
+techStack:
+  - Next.js
+  - TypeScript
+  - PostgreSQL
+  - Redis
+  - WebSockets
+metrics:
+  - '<100ms WebSocket latency'
+  - '99.95% uptime'
+  - '10k+ concurrent connections'
+githubUrl: 'https://github.com/SandyN90/portfolio-next'
+liveUrl: 'https://example.com/pulsedesk'
+featured: true
+role: 'Lead Architect'
+timeline: '2026'
+---
+
+## Executive Summary
+
+PulseDesk coordinates distributed engineering teams during live production incidents with deterministic state synchronization and audit-grade event logs.
+
+## System Architecture
+
+```typescript
+export interface IncidentEvent {
+  id: string;
+  tenantId: string;
+  severity: 'P0' | 'P1' | 'P2';
+  createdAt: string;
+}
+
+export function routeToShard(tenantId: string, shardCount: number): number {
+  let hash = 0;
+  for (const ch of tenantId) {
+    hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  }
+  return hash % shardCount;
+}
+```
+
+### Why PostgreSQL + Redis
+
+PostgreSQL stores durable incident state and audit timelines with row-level tenant isolation, while Redis Pub/Sub handles low-latency fanout across regional WebSocket gateways.
