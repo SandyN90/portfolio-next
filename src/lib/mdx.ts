@@ -1,7 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { createElement } from 'react';
+import * as runtime from 'react/jsx-runtime';
+import { evaluate, type EvaluateOptions } from '@mdx-js/mdx';
 import matter from 'gray-matter';
-import { compileMDX } from 'next-mdx-remote/rsc';
 import readingTime from 'reading-time';
 import rehypePrettyCode, {
   type Options as PrettyCodeOptions,
@@ -214,18 +216,19 @@ export async function compileMdxContent(
   source: string,
   extraComponents: MdxComponentMap = {}
 ) {
-  return compileMDX({
-    source,
-    components: {
-      ...mdxComponents,
-      ...extraComponents,
-    },
-    options: {
-      parseFrontmatter: false,
-      mdxOptions: {
-        remarkPlugins: [remarkGfm],
-        rehypePlugins: [rehypeSlug, [rehypePrettyCode, prettyCodeOptions]],
-      },
-    },
+  const { default: MdxContent } = await evaluate(source, {
+    ...(runtime as Pick<EvaluateOptions, 'Fragment' | 'jsx' | 'jsxs'>),
+    development: false,
+    remarkPlugins: [remarkGfm],
+    rehypePlugins: [rehypeSlug, [rehypePrettyCode, prettyCodeOptions]],
   });
+
+  return {
+    content: createElement(MdxContent, {
+      components: {
+        ...mdxComponents,
+        ...extraComponents,
+      },
+    }),
+  };
 }
