@@ -1,0 +1,33 @@
+---
+title: 'EdgeFlow: Distributed API Rate Limiter & Edge Gateway'
+summary: 'Globally replicated sliding-window rate limiter built on Cloudflare Workers and Redis Lua scripts, enforcing sub-5ms policy checks at the edge.'
+publishedAt: '2026-11-18'
+techStack:
+  - TypeScript
+  - Cloudflare Workers
+  - Redis
+  - Go
+metrics:
+  - '<5ms p99 check latency'
+  - '250k req/s sustained'
+githubUrl: 'https://github.com/SandyN90/portfolio-next'
+liveUrl: 'https://example.com/edgeflow'
+featured: true
+role: 'Systems Engineer'
+timeline: '2026'
+---
+
+## Overview
+
+EdgeFlow protects multi-region APIs with token-bucket and sliding-window enforcement executed close to the caller.
+
+## Atomic Redis Sliding Window
+
+```typescript
+export function calculateRemainingQuota(
+  limit: number,
+  used: number
+): number {
+  return Math.max(0, limit - used);
+}
+```

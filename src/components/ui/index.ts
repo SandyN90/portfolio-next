@@ -12,3 +12,5 @@ export {
 } from './Card';
 export { Modal } from './Modal';
 export type { ModalProps } from './Modal';
+export { ProjectCard } from './ProjectCard';
+export type { ProjectCardProps } from './ProjectCard';

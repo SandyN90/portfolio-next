@@ -1,0 +1,32 @@
+---
+title: 'Nexus: OpenTelemetry Trace Explorer & Anomaly Engine'
+summary: 'High-throughput distributed tracing UI and ingestion worker that surfaces tail-latency regressions across microservice boundaries in real time.'
+publishedAt: '2026-10-29'
+techStack:
+  - Next.js
+  - TypeScript
+  - OpenTelemetry
+  - ClickHouse
+metrics:
+  - '40% faster root-cause triage'
+  - '1B+ spans/day indexed'
+githubUrl: 'https://github.com/SandyN90/portfolio-next'
+liveUrl: 'https://example.com/nexus'
+featured: true
+role: 'Full-Stack Lead'
+timeline: '2025'
+---
+
+## Overview
+
+Nexus correlates distributed trace waterfalls with deployment markers so teams pinpoint latency spikes within seconds.
+
+## Span Filtering
+
+```typescript
+export interface TraceSpan {
+  traceId: string;
+  service: string;
+  durationMs: number;
+}
+```
