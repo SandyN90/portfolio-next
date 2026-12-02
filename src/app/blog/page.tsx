@@ -1,5 +1,16 @@
+import type { Metadata } from 'next';
 import BlogList from '@/components/sections/BlogList';
 import { getAllBlogPosts } from '@/lib/mdx';
+import { buildPageMetadata } from '@/lib/seo';
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    title: 'Technical Blog',
+    description:
+      'Engineering notes on Next.js App Router, distributed rate limiting, MDX pipelines, and frontend performance.',
+    path: '/blog',
+  });
+}
 
 export default async function BlogPage() {
   const posts = await getAllBlogPosts();

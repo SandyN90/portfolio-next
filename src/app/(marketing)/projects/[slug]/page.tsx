@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { HiArrowLeft, HiArrowUpRight, HiCodeBracket } from 'react-icons/hi2';
 import { Badge } from '@/components/ui/Badge';
+import { ClapButton } from '@/components/ui/ClapButton';
 import { compileMdxContent, getAllProjects, getProjectBySlug } from '@/lib/mdx';
+import { buildPageMetadata } from '@/lib/seo';
 
 interface ProjectPageParams {
   params: Promise<{ slug: string }>;
@@ -20,12 +22,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project) {
-    return { title: 'Project Not Found | esportfolio' };
+    return { title: 'Project Not Found' };
   }
-  return {
-    title: `${project.frontmatter.title} | esportfolio`,
+  return buildPageMetadata({
+    title: project.frontmatter.title,
     description: project.frontmatter.summary,
-  };
+    path: `/projects/${slug}`,
+    type: 'article',
+    publishedTime: project.frontmatter.publishedAt,
+    tags: project.frontmatter.techStack,
+  });
 }
 
 export default async function ProjectCaseStudyPage({
@@ -120,6 +126,10 @@ export default async function ProjectCaseStudyPage({
         {/* MDX Case Study Body */}
         <div className="mt-10 space-y-6 text-white/80 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-white [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-white [&_li]:text-white/75 [&_p]:text-white/75 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6">
           {content}
+        </div>
+
+        <div className="mt-10 border-t border-white/10 pt-6">
+          <ClapButton slug={`project:${slug}`} />
         </div>
       </article>
     </div>

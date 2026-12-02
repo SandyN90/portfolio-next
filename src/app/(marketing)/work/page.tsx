@@ -1,5 +1,16 @@
+import type { Metadata } from 'next';
 import { ProjectCard } from '@/components/ui/ProjectCard';
 import { getAllProjects } from '@/lib/mdx';
+import { buildPageMetadata } from '@/lib/seo';
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    title: 'Projects & Case Studies',
+    description:
+      'Selected full-stack and distributed systems case studies with architecture breakdowns and measurable outcomes.',
+    path: '/work',
+  });
+}
 
 export default async function Work() {
   const projects = await getAllProjects();

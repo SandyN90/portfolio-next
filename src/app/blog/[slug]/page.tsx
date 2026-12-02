@@ -4,11 +4,13 @@ import { notFound } from 'next/navigation';
 import { HiArrowLeft } from 'react-icons/hi2';
 import TableOfContents from '@/components/sections/TableOfContents';
 import { Badge } from '@/components/ui/Badge';
+import { ClapButton } from '@/components/ui/ClapButton';
 import {
   compileMdxContent,
   getAllBlogPosts,
   getBlogPostBySlug,
 } from '@/lib/mdx';
+import { buildPageMetadata } from '@/lib/seo';
 
 interface BlogPostParams {
   params: Promise<{ slug: string }>;
@@ -25,12 +27,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
   if (!post) {
-    return { title: 'Post Not Found | esportfolio' };
+    return { title: 'Post Not Found' };
   }
-  return {
-    title: `${post.frontmatter.title} | Blog | esportfolio`,
+  return buildPageMetadata({
+    title: post.frontmatter.title,
     description: post.frontmatter.summary,
-  };
+    path: `/blog/${slug}`,
+    type: 'article',
+    publishedTime: post.frontmatter.publishedAt,
+    tags: post.frontmatter.tags,
+  });
 }
 
 export default async function BlogPostPage({ params }: BlogPostParams) {
@@ -96,6 +102,10 @@ export default async function BlogPostPage({ params }: BlogPostParams) {
 
             <div className="mt-10 space-y-6 text-white/80 [&_h2]:mt-10 [&_h2]:scroll-mt-24 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-white [&_h3]:mt-6 [&_h3]:scroll-mt-24 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-white [&_li]:text-white/75 [&_p]:text-white/75 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6">
               {content}
+            </div>
+
+            <div className="mt-10 border-t border-white/10 pt-6">
+              <ClapButton slug={`blog:${slug}`} />
             </div>
           </article>
 

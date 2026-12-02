@@ -14,3 +14,5 @@ export { Modal } from './Modal';
 export type { ModalProps } from './Modal';
 export { ProjectCard } from './ProjectCard';
 export type { ProjectCardProps } from './ProjectCard';
+export { ClapButton } from './ClapButton';
+export type { ClapButtonProps } from './ClapButton';

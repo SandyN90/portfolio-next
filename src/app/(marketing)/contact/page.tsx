@@ -1,4 +1,15 @@
+import type { Metadata } from 'next';
 import ContactForm from '@/components/sections/ContactForm';
+import { buildPageMetadata } from '@/lib/seo';
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    title: 'Contact',
+    description:
+      'Get in touch for senior full-stack engineering roles, architecture consulting, or project inquiries.',
+    path: '/contact',
+  });
+}
 
 export default function Contact() {
   return (
