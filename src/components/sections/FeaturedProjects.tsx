@@ -14,7 +14,7 @@ const FeaturedProjects = ({ projects }: FeaturedProjectsProps) => {
   return (
     <section
       id="featured-projects"
-      className="relative z-10 border-t border-white/10 bg-primary/80 py-16 pb-28 xl:py-20"
+      className="relative z-10 border-t border-white/10 bg-primary/80 py-16 xl:py-20"
     >
       <div className="container mx-auto">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">

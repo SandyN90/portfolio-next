@@ -1,5 +1,7 @@
+import ExperienceTimeline from '@/components/sections/ExperienceTimeline';
 import FeaturedProjects from '@/components/sections/FeaturedProjects';
 import Hero from '@/components/sections/Hero';
+import TechStack from '@/components/sections/TechStack';
 import { getFeaturedProjects } from '@/lib/mdx';
 
 export default async function Home() {
@@ -9,6 +11,8 @@ export default async function Home() {
     <div className="h-full overflow-y-auto overflow-x-hidden bg-primary/60 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-accent/40">
       <Hero />
       <FeaturedProjects projects={featuredProjects} />
+      <TechStack />
+      <ExperienceTimeline />
     </div>
   );
 }
