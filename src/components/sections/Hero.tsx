@@ -8,6 +8,16 @@ import { HiArrowDownTray, HiArrowRight, HiCommandLine } from 'react-icons/hi2';
 import Avatar from '@/components/ui/Avatar';
 import { Badge } from '@/components/ui/Badge';
 import ProjectsBtn from '@/components/ui/ProjectsBtn';
+import { TypewriterText } from '@/components/ui/TypewriterText';
+
+const HERO_PHRASES = [
+  'Digital Reality',
+  'Enterprise Apps',
+  'Modular UI Systems',
+  'Smart Integrations',
+  'Dynamic Workflows',
+  'Automated Services',
+] as const;
 
 const ParticlesContainer = dynamic(
   () => import('@/components/sections/ParticlesContainer'),
@@ -75,7 +85,7 @@ const Hero = () => {
 
           <h1 className="h1">
             Transforming Ideas <br /> Into{' '}
-            <span className="text-accent">Digital Reality</span>
+            <TypewriterText words={HERO_PHRASES} className="text-accent" />
           </h1>
 
           {/* subtitle */}
