@@ -27,6 +27,7 @@
     "rehype-pretty-code": "^0.14.6",
     "rehype-slug": "^6.0.0",
     "remark-gfm": "^4.0.1",
+    "resend": "^6.41.0",
     "shiki": "^4.6.0",
     "swiper": "^9.4.0",
     "tailwind-scrollbar": "^3.0.4",
