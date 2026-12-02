@@ -4,74 +4,59 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
+  HiDocumentText,
+  HiEnvelope,
   HiHome,
   HiUser,
   HiViewColumns,
-  HiRectangleGroup,
-  HiChatBubbleBottomCenterText,
-  HiEnvelope,
 } from 'react-icons/hi2';
+import { APP_ROUTES, isRouteActive } from '@/lib/navigation';
 
-export interface NavItem {
-  name: string;
-  path: string;
-  icon: ReactNode;
-}
+const routeIcons: Record<string, ReactNode> = {
+  '/': <HiHome />,
+  '/work': <HiViewColumns />,
+  '/blog': <HiDocumentText />,
+  '/about': <HiUser />,
+  '/contact': <HiEnvelope />,
+};
 
-export const navData: NavItem[] = [
-  { name: 'home', path: '/', icon: <HiHome /> },
-  { name: 'about', path: '/about', icon: <HiUser /> },
-  { name: 'services', path: '/services', icon: <HiRectangleGroup /> },
-  { name: 'work', path: '/work', icon: <HiViewColumns /> },
-  {
-    name: 'testimonials',
-    path: '/testimonials',
-    icon: <HiChatBubbleBottomCenterText />,
-  },
-  {
-    name: 'contact',
-    path: '/contact',
-    icon: <HiEnvelope />,
-  },
-];
+export const navData = APP_ROUTES.map((route) => ({
+  name: route.dockName,
+  path: route.href,
+  icon: routeIcons[route.href] ?? <HiHome />,
+}));
 
 const Nav = () => {
   const pathname = usePathname();
   return (
     <nav
       aria-label="Quick section dock"
-      className="flex flex-col items-center xl:justify-center gap-y-4 fixed h-max bottom-0 mt-auto xl:right-[2%] z-50 top-0 w-full xl:w-16 xl:max-w-md xl:h-screen pointer-events-none"
+      className="pointer-events-none fixed bottom-0 left-0 right-0 z-50 flex h-max w-full flex-col items-center xl:left-auto xl:top-0 xl:right-[2%] xl:h-screen xl:w-16 xl:justify-center"
     >
-      <div
-        className="pointer-events-auto flex w-full xl:flex-col items-center justify-between xl:justify-center gap-y-10 px-4 md:px-40 xl:px-0 h-[80px] xl:h-max py-8 bg-white/10
-    backdrop-blur-sm text-3xl xl:text-xl xl:rounded-full"
-      >
-        {navData.map((link, index) => {
-          const isActive = link.path === pathname;
+      <div className="pointer-events-auto flex h-[80px] w-full items-center justify-between bg-white/10 px-4 py-8 text-3xl backdrop-blur-sm md:px-40 xl:h-max xl:flex-col xl:justify-center xl:gap-y-10 xl:rounded-full xl:px-0 xl:text-xl">
+        {navData.map((link) => {
+          const isActive = isRouteActive(pathname, link.path);
           return (
             <Link
-              key={index}
+              key={link.path}
               href={link.path}
               aria-label={link.name}
               aria-current={isActive ? 'page' : undefined}
-              className={`${isActive ? 'text-accent' : ''} relative flex items-center group hover:text-accent transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md`}
+              className={`${isActive ? 'text-accent' : ''} group relative flex items-center rounded-md transition-all duration-300 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500`}
             >
               <div
                 aria-hidden="true"
-                className="absolute pr-14 right-0 hidden xl:group-hover:flex rounded-[3px]"
+                className="pointer-events-none absolute right-0 hidden rounded-[3px] pr-14 xl:group-hover:flex xl:group-focus-visible:flex"
               >
-                <div className="bg-white relative flex text-primary items-center p-[6px]">
-                  <div className="text-[12px] leading-none font-semibold capitalize">
+                <div className="relative flex items-center bg-white p-[6px] text-primary">
+                  <div className="text-[12px] font-semibold capitalize leading-none">
                     {link.name}
                   </div>
                   {/* triangle */}
-                  <div className="border-solid border-l-white border-l-8 border-y-transparent border-y-[6px] border-r-0 absolute -right-2" />
+                  <div className="absolute -right-2 border-y-[6px] border-l-8 border-r-0 border-solid border-y-transparent border-l-white" />
                 </div>
               </div>
-              <div aria-hidden="true">
-                {/* icon */}
-                {link.icon}
-              </div>
+              <div aria-hidden="true">{link.icon}</div>
             </Link>
           );
         })}

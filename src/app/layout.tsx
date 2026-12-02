@@ -24,6 +24,10 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: DEFAULT_DESCRIPTION,
+  icons: {
+    icon: '/icon.svg',
+    shortcut: '/favicon.ico',
+  },
   openGraph: {
     title: `${SITE_NAME} — Software Developer Portfolio`,
     description: DEFAULT_DESCRIPTION,

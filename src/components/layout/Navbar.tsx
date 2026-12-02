@@ -4,16 +4,9 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { HiBars3, HiCommandLine, HiXMark } from 'react-icons/hi2';
+import { APP_ROUTES, isRouteActive } from '@/lib/navigation';
 import { triggerCommandPalette } from './CommandPalette';
 import ThemeToggle from './ThemeToggle';
-
-const navbarLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'Projects', href: '/work' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
-] as const;
 
 /** Sticky glassmorphism top navigation bar with mobile drawer, theme toggle, and Cmd+K trigger. */
 const Navbar = () => {
@@ -45,8 +38,8 @@ const Navbar = () => {
         </Link>
 
         <div className="hidden md:flex items-center gap-6">
-          {navbarLinks.map((item) => {
-            const active = pathname === item.href;
+          {APP_ROUTES.map((item) => {
+            const active = isRouteActive(pathname, item.href);
             return (
               <Link
                 key={item.href}
@@ -95,8 +88,8 @@ const Navbar = () => {
       {mobileOpen ? (
         <div className="md:hidden border-t border-white/10 bg-primary/95 backdrop-blur-md">
           <div className="container mx-auto flex flex-col gap-2 py-4">
-            {navbarLinks.map((item) => {
-              const active = pathname === item.href;
+            {APP_ROUTES.map((item) => {
+              const active = isRouteActive(pathname, item.href);
               return (
                 <Link
                   key={item.href}

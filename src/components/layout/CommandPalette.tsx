@@ -12,7 +12,6 @@ import {
   HiEnvelope,
   HiHome,
   HiMoon,
-  HiRectangleGroup,
   HiSun,
   HiUser,
   HiViewColumns,
@@ -132,14 +131,6 @@ const CommandPalette = () => {
             >
               <HiUser className="h-4 w-4" />
               <span>About</span>
-            </Command.Item>
-            <Command.Item
-              value="services"
-              onSelect={() => runAction(() => router.push('/services'))}
-              className={itemClass}
-            >
-              <HiRectangleGroup className="h-4 w-4" />
-              <span>Services</span>
             </Command.Item>
             <Command.Item
               value="contact"
